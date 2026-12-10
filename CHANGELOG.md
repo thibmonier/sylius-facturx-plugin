@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.2 (2026-12-11)
+
+### Changed
+
+- Internal modernisation with Rector: the due date (BT-9) is computed with `DateInterval` instead of `modify()`
+  (same date), `instanceof` checks replace `null` comparisons. No behaviour change.
+- Development only: PHPUnit 11.5 and 12.5 are allowed besides 10.5; the CI runs Symfony 7.4 instead of 6.4 and runs
+  the non-unit suite even when the unit suite fails.
+
 ## 1.2.1 (2026-11-13)
 
 ### Fixed
