@@ -213,7 +213,6 @@ final class CiiXmlWriterTest extends TestCase
     {
         $invoice = self::multiRateInvoice();
         $mapper = new FacturXInvoiceMapper(
-            paymentTermsProvider: null,
             dppLinkEnabled: true,
             passportUrlResolver: new class() implements \Tmonier\SyliusFacturXPlugin\Mapper\PassportUrlResolverInterface {
                 public function resolve(string $productCode): ?string
@@ -248,7 +247,6 @@ final class CiiXmlWriterTest extends TestCase
     {
         $invoice = self::multiRateInvoice();
         $mapper = new FacturXInvoiceMapper(
-            paymentTermsProvider: null,
             dppLinkEnabled: true,
             passportUrlResolver: new class() implements \Tmonier\SyliusFacturXPlugin\Mapper\PassportUrlResolverInterface {
                 public function resolve(string $productCode): ?string

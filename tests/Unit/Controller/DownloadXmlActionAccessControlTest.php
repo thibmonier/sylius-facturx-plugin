@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Tmonier\SyliusFacturXPlugin\Unit\Controller;
 
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
@@ -32,14 +33,11 @@ final class DownloadXmlActionAccessControlTest extends TestCase
 
     private FacturXController $controller;
 
-    /** @var \PHPUnit\Framework\MockObject\MockObject&InvoiceRepositoryInterface */
-    private $invoiceRepository;
+    private MockObject&InvoiceRepositoryInterface $invoiceRepository;
 
-    /** @var \PHPUnit\Framework\MockObject\MockObject&AuthorizationCheckerInterface */
-    private $authChecker;
+    private MockObject&AuthorizationCheckerInterface $authChecker;
 
-    /** @var \PHPUnit\Framework\MockObject\MockObject&FacturXGeneratorInterface */
-    private $generator;
+    private MockObject&FacturXGeneratorInterface $generator;
 
     protected function setUp(): void
     {
@@ -64,7 +62,7 @@ final class DownloadXmlActionAccessControlTest extends TestCase
         $container->method('has')->willReturn(true);
         $container
             ->method('get')
-            ->willReturnCallback(function (string $id) {
+            ->willReturnCallback(function (string $id): AuthorizationCheckerInterface {
                 if ($id === 'security.authorization_checker') {
                     return $this->authChecker;
                 }
