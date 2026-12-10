@@ -43,7 +43,7 @@ jobs:
 
                 include:
                     - php: "8.2"
-                      symfony: "^6.4"
+                      symfony: "^7.4"
                       sylius: "~2.2.0"
                       database: "mysql:8.4"
                       node: "22.x"
@@ -91,8 +91,6 @@ jobs:
 
             -
                 name: Run static analysis
-                # Symfony 6.4 Config builder is not typed enough for PHPStan at level max
-                if: matrix.symfony != '^6.4'
                 run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 
             -
