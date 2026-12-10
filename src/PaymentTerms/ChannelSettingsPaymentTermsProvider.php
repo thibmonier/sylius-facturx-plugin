@@ -16,7 +16,7 @@ final class ChannelSettingsPaymentTermsProvider implements InvoicePaymentTermsPr
     public function provide(InvoiceInterface $invoice, ChannelSettingsInterface $settings, int $duePayableAmount): InvoicePaymentTerms
     {
         $dueDate = $duePayableAmount > 0
-            ? \DateTimeImmutable::createFromInterface($invoice->issuedAt())->modify(sprintf('+%d days', max(0, $settings->getPaymentDueDays())))
+            ? \DateTimeImmutable::createFromInterface($invoice->issuedAt())->add(new \DateInterval(sprintf('P%dD', max(0, $settings->getPaymentDueDays()))))
             : null;
 
         return new InvoicePaymentTerms($dueDate, $settings->getPaymentTerms());
