@@ -50,7 +50,7 @@ final readonly class InvoiceLineMapper
             $variantCode = $lineItem->variantCode();
 
             $documentReference = null;
-            if ($this->dppLinkEnabled && null !== $this->passportUrlResolver && null !== $variantCode) {
+            if ($this->dppLinkEnabled && $this->passportUrlResolver instanceof PassportUrlResolverInterface && null !== $variantCode) {
                 $documentReference = $this->passportUrlResolver->resolve($variantCode);
             }
 

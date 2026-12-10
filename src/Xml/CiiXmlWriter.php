@@ -224,7 +224,7 @@ final class CiiXmlWriter implements CiiXmlWriterInterface
                 continue;
             }
             $summation = $summationNodes->item(0);
-            if ($summation instanceof \DOMElement && null !== $summation->nextSibling) {
+            if ($summation instanceof \DOMElement && $summation->nextSibling instanceof \DOMNode) {
                 $settlement->insertBefore($refDoc, $summation->nextSibling);
             } else {
                 $settlement->appendChild($refDoc);
