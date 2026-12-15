@@ -255,6 +255,19 @@ Les mentions légales, les taux, catégories et motifs d'exonération de TVA, le
 l'acheteur et le choix d'une PA restent de la responsabilité du marchand : vérifiez-les avec votre
 expert-comptable.
 
+## Sondes de santé
+
+Si [`tmonier/sylius-platform-health-plugin`](https://github.com/thibmonier/sylius-platform-health-plugin) (`^0.5`) est installé, le plugin affiche une sonde dans la catégorie **Plugins** de la page de santé, du tableau de bord et de `tmonier:health:check`. Le plugin de santé n'est que suggéré : sans lui, rien n'est chargé et rien ne change.
+
+| Identifiant | Mesure | `ok` | `warning` | `critical` |
+|---|---|---|---|---|
+| `facturx.seller_settings` | canaux avec Factur-X activé, et parmi eux ceux sans raison sociale ou sans aucun des SIREN, SIRET et numéro de TVA | aucun canal incomplet | l'interrupteur global `enabled` vaut `false` alors qu'un canal est activé | au moins un canal activé est incomplet : chacune de ses factures retombe en PDF simple |
+
+- Lecture seule, une requête agrégée sur la table des réglages (une ligne par canal), aucune entité chargée, aucune migration.
+- Quand l'interrupteur global est coupé et qu'un canal est aussi incomplet, le résultat est `critical` (le pire des deux).
+- Le résumé donne des nombres de canaux seulement : jamais de raison sociale, de SIREN, de SIRET ni de numéro de TVA. Un résultat autre que `ok` renvoie vers la liste des canaux.
+- Une sonde dont la requête échoue répond `unknown` (la cause va au journal, pas à la page).
+
 ## Développement
 
 ```bash

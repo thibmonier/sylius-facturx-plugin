@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Health probe `facturx.seller_settings` for the [platform health plugin](https://github.com/thibmonier/sylius-platform-health-plugin): `warning` when the global switch `enabled` is `false` while a channel is enabled, `critical` when an enabled channel has no legal name or none of SIREN, SIRET and VAT number (its invoices fall back to a plain PDF; critical wins when both apply). The health plugin is only suggested (`suggest`), never required: the probe is loaded only when it is installed. Read-only aggregate query, counts only in the summary, no migration.
+
 ## 1.2.2 (2026-12-11)
 
 ### Changed
