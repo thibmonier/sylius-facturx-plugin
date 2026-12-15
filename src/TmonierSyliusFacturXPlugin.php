@@ -14,13 +14,22 @@ final class TmonierSyliusFacturXPlugin extends Bundle
     use SyliusPluginTrait;
 
     /**
+     * @param (\Closure(string): bool)|null $interfaceExists answers "does this interface exist?", interface_exists() by default;
+     *                                                       a test passes a closure that answers false to play a shop without the health plugin
+     */
+    public function __construct(
+        private readonly ?\Closure $interfaceExists = null,
+    ) {
+    }
+
+    /**
      * The naming convention of Sylius plugins would give "tmonier_sylius_factur_x": the
      * configuration key is "tmonier_sylius_facturx" instead.
      */
     public function getContainerExtension(): ExtensionInterface
     {
         if (!$this->extension instanceof ExtensionInterface) {
-            $this->extension = new TmonierSyliusFacturXExtension();
+            $this->extension = new TmonierSyliusFacturXExtension($this->interfaceExists);
         }
 
         return $this->extension;

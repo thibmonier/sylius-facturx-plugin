@@ -3,3 +3,6 @@ sylius_invoicing:
 
 tmonier_sylius_facturx:
     resource: "@TmonierSyliusFacturXPlugin/config/routes.yaml"
+
+tmonier_sylius_platform_health:
+    resource: "@TmonierSyliusPlatformHealthPlugin/config/routes.yaml"

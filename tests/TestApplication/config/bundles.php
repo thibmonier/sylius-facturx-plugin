@@ -6,4 +6,6 @@ return [
     Sylius\PdfGenerationBundle\SyliusPdfGenerationBundle::class => ['all' => true],
     Sylius\InvoicingPlugin\SyliusInvoicingPlugin::class => ['all' => true],
     Tmonier\SyliusFacturXPlugin\TmonierSyliusFacturXPlugin::class => ['all' => true],
+    // US-305: the probe of this plugin is loaded because the health plugin is installed in the test application.
+    Tmonier\SyliusPlatformHealthPlugin\TmonierSyliusPlatformHealthPlugin::class => ['all' => true],
 ];
