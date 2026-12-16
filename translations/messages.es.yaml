@@ -1,4 +1,9 @@
 tmonier_facturx:
+    health:
+        seller_settings:
+            ok: "Los datos del vendedor de Factur-X están completos (%enabled% canal(es) activado(s))"
+            incomplete: "%incomplete% de %enabled% canal(es) activado(s) para Factur-X sin razón social o sin SIREN, SIRET ni NIF-IVA: sus facturas vuelven a un PDF simple"
+            disabled: "Factur-X está desactivado globalmente (enabled: false) aunque %enabled% canal(es) está(n) activado(s): ninguna factura es Factur-X"
     ui:
         factur_x: "Factur-X"
         factur_x_settings: "Configuración Factur-X"

@@ -1,4 +1,9 @@
 tmonier_facturx:
+    health:
+        seller_settings:
+            ok: "Factur-X seller settings are complete (%enabled% channel(s) enabled)"
+            incomplete: "%incomplete% of %enabled% channel(s) enabled for Factur-X lack a legal name or a SIREN, SIRET or VAT number: their invoices fall back to a plain PDF"
+            disabled: "Factur-X is switched off globally (enabled: false) while %enabled% channel(s) are enabled: no invoice is Factur-X"
     ui:
         factur_x: "Factur-X"
         factur_x_settings: "Factur-X settings"

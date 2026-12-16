@@ -11,12 +11,24 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 use Tmonier\SyliusFacturXPlugin\PaymentTerms\InvoicePaymentTermsProviderInterface;
+use Tmonier\SyliusPlatformHealthPlugin\Health\HealthCheckInterface;
 
 final class TmonierSyliusFacturXExtension extends AbstractResourceExtension implements PrependExtensionInterface
 {
     use PrependDoctrineMigrationsTrait;
 
     public const TAG_INVOICE_PAYMENT_TERMS_PROVIDER = 'tmonier_facturx.invoice_payment_terms_provider';
+
+    /** @var \Closure(string): bool */
+    private readonly \Closure $interfaceExists;
+
+    /**
+     * @param (\Closure(string): bool)|null $interfaceExists
+     */
+    public function __construct(?\Closure $interfaceExists = null)
+    {
+        $this->interfaceExists = $interfaceExists ?? interface_exists(...);
+    }
 
     public function getAlias(): string
     {
@@ -39,6 +51,11 @@ final class TmonierSyliusFacturXExtension extends AbstractResourceExtension impl
 
         $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../../config'));
         $loader->load('services.php');
+
+        // HealthCheckInterface::class is only a string here: it does not load the interface, so a shop without the health plugin never hits a fatal error.
+        if (($this->interfaceExists)(HealthCheckInterface::class)) {
+            $loader->load('health_checks.php');
+        }
     }
 
     public function prepend(ContainerBuilder $container): void

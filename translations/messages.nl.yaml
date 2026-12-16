@@ -1,4 +1,9 @@
 tmonier_facturx:
+    health:
+        seller_settings:
+            ok: "De verkoperggegevens voor Factur-X zijn volledig (%enabled% kanaal/kanalen actief)"
+            incomplete: "%incomplete% van %enabled% voor Factur-X actieve kanaal/kanalen zonder bedrijfsnaam of zonder SIREN, SIRET en btw-nummer: hun facturen vallen terug op een gewone pdf"
+            disabled: "Factur-X staat globaal uit (enabled: false) terwijl %enabled% kanaal/kanalen actief is/zijn: geen enkele factuur is Factur-X"
     ui:
         factur_x: "Factur-X"
         factur_x_settings: "Factur-X-instellingen"

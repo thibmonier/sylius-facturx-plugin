@@ -1,4 +1,9 @@
 tmonier_facturx:
+    health:
+        seller_settings:
+            ok: "Die Verkäuferangaben für Factur-X sind vollständig (%enabled% Kanal/Kanäle aktiviert)"
+            incomplete: "%incomplete% von %enabled% für Factur-X aktivierten Kanal/Kanälen ohne Firmenname oder ohne SIREN, SIRET und USt-IdNr.: ihre Rechnungen fallen auf ein einfaches PDF zurück"
+            disabled: "Factur-X ist global abgeschaltet (enabled: false), obwohl %enabled% Kanal/Kanäle aktiviert ist/sind: keine Rechnung ist Factur-X"
     ui:
         factur_x: "Factur-X"
         factur_x_settings: "Factur-X-Einstellungen"

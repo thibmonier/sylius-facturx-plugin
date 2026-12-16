@@ -244,6 +244,19 @@ data you enter and the taxes Sylius computes. The legal mentions, VAT rates, cat
 exemption reasons, the buyer data and the choice of a PA remain the merchant's responsibility:
 check them with your accountant.
 
+## Health probes
+
+If [`tmonier/sylius-platform-health-plugin`](https://github.com/thibmonier/sylius-platform-health-plugin) (`^0.5`) is installed, the plugin shows one probe in the **Plugins** category of the health page, the dashboard and `tmonier:health:check`. The health plugin is only suggested: without it nothing is loaded and nothing changes.
+
+| Identifier | Measures | `ok` | `warning` | `critical` |
+|---|---|---|---|---|
+| `facturx.seller_settings` | channels with Factur-X enabled, and among them those without a legal name or without any of SIREN, SIRET and VAT number | no incomplete channel | the global switch `enabled` is `false` while a channel is enabled | at least one enabled channel is incomplete: each of its invoices falls back to a plain PDF |
+
+- Read-only, one aggregate query on the settings table (one row per channel), no entity loaded, no migration.
+- When the global switch is off and a channel is also incomplete, the result is `critical` (the worse of the two).
+- The summary gives counts of channels only: never a legal name, a SIREN, a SIRET or a VAT number. A result other than `ok` links to the channel list.
+- A probe whose query fails answers `unknown` (the cause goes to the log, not to the page).
+
 ## Development
 
 ```bash
