@@ -40,7 +40,7 @@
         "symfony/runtime": "^6.4 || ^7.4 || ^8.0",
         "symfony/web-profiler-bundle": "^6.4 || ^7.4 || ^8.0",
         "symfony/webpack-encore-bundle": "^2.2",
-        "tmonier/sylius-platform-health-plugin": "^0.5"
+        "tmonier/sylius-platform-health-plugin": "^0.7"
     },
     "suggest": {
         "tmonier/sylius-platform-health-plugin": "Shows the health probe of this plugin (incomplete seller settings) on the administration page and dashboard"
